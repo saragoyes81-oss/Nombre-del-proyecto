@@ -1,0 +1,365 @@
+/* ================= VARIABLES ================= */
+:root {
+    --especia: #8b5e3c;
+    --fondo-suave: #faf7f4;
+    --texto-principal: #2f2f2f;
+    --texto-secundario: #555;
+    --blanco: #ffffff;
+}
+
+/* ================= BASE ================= */
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--texto-principal);
+}
+
+/* ================= HEADER ================= */
+
+header {
+    background-color: #fff7ec;
+    border-bottom: 1px solid #e6dccf;
+}
+
+/* este controla el ancho del contenido */
+.header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 60px;
+
+    display: flex;
+    align-items: center;
+}
+
+/* empuja el menú a la derecha */
+.header-inner nav {
+    margin-left: auto;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #6d4c41;
+    margin: 0;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+}
+
+header nav a {
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    color: #3f3f3f;
+}
+
+
+/* subrayado */
+header nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background-color: #c0392b;
+    transition: width 0.3s ease;
+}
+
+header nav a:hover::after {
+    width: 100%;
+}
+
+/* ================= CONTENEDOR ================= */
+.recetas-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 90px 40px 120px;
+}
+
+/* ================= INTRO ================= */
+.recetas-intro {
+    display: flex;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 120px;
+}
+
+.recetas-intro-text {
+    max-width: 540px;
+}
+
+.recetas-intro-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.recetas-intro-text h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--especia);
+    margin-top: 18px;
+}
+
+.recetas-intro-text p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--texto-secundario);
+}
+
+.recetas-intro-image img {
+    max-width: 440px;
+    border-radius: 22px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+}
+
+/* ================= BLOQUE CENTRAL ================= */
+.recetas-bloque {
+    max-width: 900px;
+    margin: 0 auto 80px;
+    text-align: center;
+    padding: 60px 40px;
+
+    background-color: #f4faf8;
+    background-image:
+        radial-gradient(rgba(60, 139, 63, 0.05) 1px, transparent 1px);
+    background-size: 12px 12px;
+
+    border-radius: 30px;
+}
+
+
+.recetas-bloque::before {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 3px;
+    background-color: var(--especia);
+    margin: 0 auto 35px;
+}
+
+.recetas-bloque h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    margin-bottom: 26px;
+}
+
+.recetas-bloque-texto {
+    max-width: 760px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--texto-secundario);
+}
+
+/* ================= GRID ================= */
+.recetas-grid {
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+/* ================= CARDS ================= */
+.receta-card {
+    background-color: var(--blanco);
+    padding: 28px;
+    border-radius: 22px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.06);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.receta-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 5px;
+    width: 100%;
+    background-color: var(--especia);
+}
+
+.receta-card::after {
+    content: "✦";
+    position: absolute;
+    bottom: 16px;
+    right: 20px;
+    font-size: 0.9rem;
+    color: rgba(139, 94, 60, 0.2);
+}
+
+.receta-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.12);
+}
+
+.receta-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.receta-card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 14px;
+    color: var(--texto-secundario);
+}
+
+.receta-card span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--especia);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* ================= CIERRE ================= */
+.recetas-cierre {
+    max-width: 740px;
+    margin: 90px auto 0;
+    text-align: center;
+    background-color: var(--fondo-suave);
+    padding: 70px 60px;
+    border-radius: 28px;
+}
+
+.recetas-cierre::before {
+    content: "✦";
+    display: block;
+    font-size: 1.3rem;
+    color: var(--especia);
+    margin-bottom: 22px;
+}
+
+.recetas-cierre h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 22px;
+}
+
+.recetas-cierre p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--texto-secundario);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+    .recetas-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px 20px;
+    }
+
+    .header-inner nav {
+        margin-left: 0;
+        margin-top: 12px;
+    }
+
+    header nav ul {
+        justify-content: flex-start;
+        gap: 18px;
+    }
+
+
+    .recetas-wrapper {
+        padding: 60px 20px 90px;
+    }
+
+    .recetas-intro {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .recetas-intro-text h2 {
+        font-size: 2rem;
+    }
+
+    .recetas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recetas-cierre {
+        padding: 50px 28px;
+    }
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+    background-color: #fff7ec;
+    border-top: 1px solid #e6dccf;
+    margin-top: 120px;
+}
+
+.footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    font-size: 0.85rem;
+    color: #6b6b6b;
+}
+
+.footer-inner p {
+    margin: 0;
+    line-height: 1.6;
+}
+/* ================= SLIDER ================= */
+
+.slider {
+    position: relative;
+}
+
+.slider img {
+    width: 100%;
+    max-width: 440px;
+    border-radius: 22px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+}
+
+.slider-controls {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    display: flex;
+    gap: 10px;
+}
+
+.slider-controls button {
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #ffffff;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.slider-controls button:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+

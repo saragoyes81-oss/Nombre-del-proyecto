@@ -1,0 +1,124 @@
+/* ================= VARIABLES GLOBALES ================= */
+:root {
+  --azafran: #F5A623;
+  --rojo-bandera: #C0392B;
+  --verde-tropical: #A3CB38;
+  --marron-especia: #6D4C41;
+  --beige-claro: #FFF3E0;
+
+  --texto-principal: #2f2f2f;
+  --texto-secundario: #555555;
+  --fondo-general: #ffffff;
+  --blanco: #ffffff;
+}
+
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ================= BODY BASE ================= */
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--texto-principal);
+  background-color: var(--fondo-general);
+  line-height: 1.6;
+}
+
+/* ================= ACCESIBILIDAD ================= */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 10px;
+  background-color: var(--marron-especia);
+  color: var(--blanco);
+  padding: 8px 14px;
+  border-radius: 6px;
+  z-index: 1000;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--azafran);
+  outline-offset: 3px;
+}
+
+/* ================= HEADER BASE (historia / recetas) ================= */
+.main-header {
+  background-color: var(--beige-claro);
+  border-bottom: 1px solid #e5ddd0;
+}
+
+.nav-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--marron-especia);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--marron-especia);
+}
+
+.nav-links a[aria-current="page"] {
+  color: var(--rojo-bandera);
+  border-bottom: 2px solid var(--rojo-bandera);
+}
+
+/* ================= MAIN BASE ================= */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 40px;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    background-color: #ffffff;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    color: #6B7280;
+}
+
+
+/* ================= RESPONSIVE BASE ================= */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  main {
+    padding: 40px 20px;
+  }
+}
+
